@@ -3,9 +3,10 @@
   <p><strong>Two Counter-Strike 2 desktop apps for Windows and Linux that share one demo archive and one SQLite database.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/platform-Windows%20x64%20%7C%20Linux%20x64-1f2937?style=flat-square&labelColor=0b0e14" alt="Platforms" />
-    <img src="https://img.shields.io/badge/ui-WebView2%20%2B%20Avalonia%20Skia-f59e0b?style=flat-square&labelColor=0b0e14" alt="UI" />
+    <img src="https://img.shields.io/badge/ui-Avalonia%20Skia-f59e0b?style=flat-square&labelColor=0b0e14" alt="UI" />
     <img src="https://img.shields.io/badge/build-.NET%2010%20Native%20AOT-f59e0b?style=flat-square&labelColor=0b0e14" alt="Build" />
     <img src="https://img.shields.io/badge/runtime-none-10b981?style=flat-square&labelColor=0b0e14" alt="Runtime" />
+    <img src="https://img.shields.io/badge/footprint-%3C20%20MB%20%7C%20~60--90%20MB%20RAM-10b981?style=flat-square&labelColor=0b0e14" alt="Footprint" />
     <img src="https://img.shields.io/badge/tests-900%20passing-38bdf8?style=flat-square&labelColor=0b0e14" alt="Tests" />
     <img src="https://img.shields.io/badge/license-MIT-94a3b8?style=flat-square&labelColor=0b0e14" alt="License" />
   </p>

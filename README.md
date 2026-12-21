@@ -14,6 +14,10 @@
   No Python, Node, or .NET runtime required for end users. Each app ships as a single Win64 executable with embedded WebView2 UI, offline fonts, and 53 CS2 Panorama SVG icons.
 </p>
 
+<p align="center">
+  <img src="docs/banner.png" alt="CS# Suite diagonal split preview showing ClipSharp Demos and CoachSharp Home" width="100%" />
+</p>
+
 ---
 
 ## Repositories

@@ -1,6 +1,6 @@
 <div align="center">
   <h1>CS# Suite</h1>
-  <p><strong>Two standalone Native AOT Win64 Counter-Strike 2 apps sharing one local demo archive and SQLite ledger.</strong></p>
+  <p><strong>Two Windows Counter-Strike 2 apps that share one demo archive and one SQLite database.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/platform-Windows%20x64-1f2937?style=flat-square&labelColor=0b0e14" alt="Platform" />
     <img src="https://img.shields.io/badge/build-.NET%2010%20Native%20AOT-f59e0b?style=flat-square&labelColor=0b0e14" alt="Build" />
@@ -11,37 +11,32 @@
 </div>
 
 <p align="center">
-  No Python, Node, or .NET runtime required for end users. Each app ships as a single Win64 executable with embedded WebView2 UI, offline fonts, and 53 CS2 Panorama SVG icons.
+  Download an exe and run it. Each app is compiled with .NET 10 Native AOT, so you do not need Python, Node, or a .NET runtime installed. Fonts, WebView2 UI, and all 53 CS2 Panorama icons live inside the binary.
 </p>
 
 <p align="center">
-  <img src="docs/banner.png" alt="CS# Suite diagonal split preview showing ClipSharp Demos and CoachSharp Home" width="100%" />
+  <img src="docs/banner.png" alt="CS# Suite diagonal split showing ClipSharp Demos on the left and CoachSharp Nuke Lower radar on the right" width="100%" />
 </p>
 
 ---
 
 ## Repositories
 
-| App | Repository | Focus | EXE Size | Tests |
+| App | Repository | What it does | EXE Size | Tests |
 | --- | --- | --- | --- | --- |
-| [**ClipSharp**](https://github.com/irinikoni/ClipSharp) | `irinikoni/ClipSharp` (`native-aot`, fork of `paigedjj/cs2-clipper`) | Demo scanning, Steam sync, highlight triage, POV clip rendering, lossless `.dem.gz` Demo Vault, and multi-build NTFS hardlink archives | `25.2 MB` | `345` passing (`307` Core + `38` App) |
-| [**CoachSharp**](https://github.com/irinikoni/CoachSharp) | `irinikoni/CoachSharp` (`main`) | Offline match coaching, 2D spray/strafe/peek/entry trainers (Source 2 movement + Premier/Faceit ranks), `1024x1024` multi-level radars, and VAC-safe DPI-aware GSI overlay | `20.4 MB` | `544` passing (`535` C# + `9` JS) |
+| [**ClipSharp**](https://github.com/irinikoni/ClipSharp) | `irinikoni/ClipSharp` (`native-aot`, fork of `paigedjj/cs2-clipper`) | Scans CS2 demos, pulls matchmaking games from Steam, renders POV highlights, compresses old demos into a `.dem.gz` vault, and deduplicates older CS2 builds with NTFS hardlinks | `25.2 MB` | `345` passing (`307` Core + `38` App) |
+| [**CoachSharp**](https://github.com/irinikoni/CoachSharp) | `irinikoni/CoachSharp` (`main`) | Reviews match stats offline, runs spray/strafe/peek/entry drills with Source 2 movement and Premier/Faceit benchmarks, plots kills on `1024x1024` multi-level radars, and draws a DPI-aware GSI overlay | `20.4 MB` | `544` passing (`535` C# + `9` JS) |
 
 ---
 
-## How They Work Together
-Both apps run independently, and connect automatically when installed on the same PC:
+## How they work together
+You can run either app by itself. Put both on the same machine and they wire up automatically.
 
-- **Shared SQLite ledger (`matches.db`):** Both apps read and update the same local match history under `%LOCALAPPDATA%\ClipSharp\` (or legacy `%LOCALAPPDATA%\CS2Clipper\`) with `WAL` mode and `PRAGMA busy_timeout=5000`.
-- **Automatic watcher handoff:** CoachSharp pauses its standalone demo watcher whenever ClipSharp is running, and refreshes live when ClipSharp signals `Local\CSharpSuite_LedgerUpdated`.
-- **Bidirectional deep-linking:**
-  - Jump from any ClipSharp highlight row to that match in **CoachSharp**.
-  - Jump from CoachSharp's Match Review Drawer or Maps Event Inspector straight into **ClipSharp**, including one-click **5s no-blur death clips** (auto-restoring vaulted `.dem.gz` files when needed).
-- **Standalone isolation:** CoachSharp stores its own settings and backups under `%LOCALAPPDATA%\CoachSharp\` and reads ClipSharp's pointer (`suite.json`) read-only.
+They share one SQLite ledger (`matches.db`) under `%LOCALAPPDATA%\ClipSharp\` (or `%LOCALAPPDATA%\CS2Clipper\` on older installs) using `WAL` mode and a 5-second `busy_timeout` so scans and reads never step on each other. When ClipSharp is open, CoachSharp pauses its own demo watcher and waits for `Local\CSharpSuite_LedgerUpdated` instead. From a ClipSharp match row you can open that game straight in CoachSharp, and from any death dot on a CoachSharp radar you can queue a 5-second no-blur review clip in ClipSharp even if the demo was archived into the `.dem.gz` vault. CoachSharp keeps its own settings and backups under `%LOCALAPPDATA%\CoachSharp\` and treats ClipSharp's `suite.json` as read-only.
 
 ---
 
-## Latest Verified Binaries
+## Latest verified builds
 
 | Binary | Size | SHA-256 | Verification |
 | --- | --- | --- | --- |
@@ -50,12 +45,10 @@ Both apps run independently, and connect automatically when installed on the sam
 
 ---
 
-## Shared Core Sync
-The two standalone repos share 9 canonical Core source files (`CoachingModels.cs`, `CoachingTelemetry.cs`, `CoachingEngine.cs`, `DemoAnalyzer.cs`, `DemoModels.cs`, `MatchLedgerStore.cs`, `Cs2GsiListener.cs`, `SuiteProtocol.cs`, `SteamEnvironment.cs`) without git submodules. `scripts/sync-core.ps1` normalizes namespaces (`CoachSharp.Core` / `ClipSharp.Core`) and enforces byte-level parity (`CORE_SYNC_OK (9 files identical)`).
+## Keeping shared code in sync
+Both repos stay standalone with no git submodules. Nine Core files (`CoachingModels.cs`, `CoachingTelemetry.cs`, `CoachingEngine.cs`, `DemoAnalyzer.cs`, `DemoModels.cs`, `MatchLedgerStore.cs`, `Cs2GsiListener.cs`, `SuiteProtocol.cs`, and `SteamEnvironment.cs`) are mirrored by `scripts/sync-core.ps1`, which swaps `CoachSharp.Core` and `ClipSharp.Core` namespaces and fails the check if a single byte drifts.
 
 ---
 
-## Safety & Privacy
-- **100% local and offline by default:** Zero analytics, zero cloud uploads.
-- **VAC-safe by design:** CoachSharp's overlay is a click-through external GDI window driven only by Valve's official local Game State Integration HTTP feed (`127.0.0.1:30078`). Zero memory reading, zero DLL injection, zero DirectX/Vulkan hooks.
-- **Offline demo playback:** ClipSharp launches CS2 with `-insecure` strictly for local clip recording and backs up `cs2_video.txt` before touching settings.
+## Safety and privacy
+Everything runs locally with no analytics or crash uploads. CoachSharp's in-game overlay is a click-through Win32 GDI window fed solely by Valve's official local Game State Integration endpoint on `127.0.0.1:30078`. It never injects DLLs, hooks DirectX or Vulkan, or reads `cs2.exe` memory. ClipSharp launches CS2 with `-insecure` only when recording local replays and backs up `cs2_video.txt` before changing a single video setting.

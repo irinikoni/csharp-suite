@@ -10,6 +10,14 @@
     <img src="https://img.shields.io/badge/tests-922%20passing-38bdf8?style=flat-square&labelColor=0b0e14" alt="Tests" />
     <img src="https://img.shields.io/badge/license-MIT-94a3b8?style=flat-square&labelColor=0b0e14" alt="License" />
   </p>
+  <p>
+    <img src="https://img.shields.io/badge/game-Counter--Strike%202-f59e0b?style=flat-square&labelColor=0b0e14&logo=counterstrike&logoColor=white" alt="game: Counter-Strike 2" />
+    <img src="https://img.shields.io/badge/.NET-10-38bdf8?style=flat-square&labelColor=0b0e14&logo=dotnet&logoColor=white" alt=".NET: 10" />
+    <img src="https://img.shields.io/badge/Linux-Avalonia-94a3b8?style=flat-square&labelColor=0b0e14&logo=linux&logoColor=white" alt="Linux: Avalonia" />
+    <img src="https://img.shields.io/badge/database-SQLite-38bdf8?style=flat-square&labelColor=0b0e14&logo=sqlite&logoColor=white" alt="database: SQLite" />
+    <img src="https://img.shields.io/badge/processing-on%20your%20PC-10b981?style=flat-square&labelColor=0b0e14" alt="processing: on your PC" />
+    <img src="https://img.shields.io/badge/telemetry-none-10b981?style=flat-square&labelColor=0b0e14" alt="telemetry: none" />
+  </p>
 </div>
 
 <p align="center">
@@ -19,6 +27,12 @@
 <p align="center">
   <img src="docs/banner.png" alt="CS# Suite diagonal split showing ClipSharp Demos on the left and CoachSharp Nuke Lower radar on the right" width="100%" />
 </p>
+
+<p align="center">
+  <img src="docs/screenshots/app-clipsharp.png" alt="ClipSharp Demos list with highlights and the render bar" width="49%" />
+  <img src="docs/screenshots/app-coachsharp.png" alt="CoachSharp Home with scores, trends and drills" width="49%" />
+</p>
+<p align="center"><sub>ClipSharp (left) and CoachSharp (right), shown with sample data.</sub></p>
 
 ---
 

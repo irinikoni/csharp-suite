@@ -3,10 +3,9 @@
   <p><strong>Two Counter-Strike 2 desktop apps for Windows and Linux that share one demo archive and one SQLite database.</strong></p>
   <p>
     <img src="https://img.shields.io/badge/platform-Windows%20x64%20%7C%20Linux%20x64-1f2937?style=flat-square&labelColor=0b0e14" alt="Platforms" />
-    <img src="https://img.shields.io/badge/ui-Avalonia%20Skia-f59e0b?style=flat-square&labelColor=0b0e14" alt="UI" />
+    <img src="https://img.shields.io/badge/ui-WebView2%20%2F%20Avalonia-f59e0b?style=flat-square&labelColor=0b0e14" alt="UI: WebView2 on Windows, Avalonia on Linux" />
     <img src="https://img.shields.io/badge/build-.NET%2010%20Native%20AOT-f59e0b?style=flat-square&labelColor=0b0e14" alt="Build" />
     <img src="https://img.shields.io/badge/runtime-none-10b981?style=flat-square&labelColor=0b0e14" alt="Runtime" />
-    <img src="https://img.shields.io/badge/footprint-%3C20%20MB%20%7C%20~60--90%20MB%20RAM-10b981?style=flat-square&labelColor=0b0e14" alt="Footprint" />
     <img src="https://img.shields.io/badge/tests-1282%20passing-38bdf8?style=flat-square&labelColor=0b0e14" alt="Tests" />
     <img src="https://img.shields.io/badge/license-MIT-94a3b8?style=flat-square&labelColor=0b0e14" alt="License" />
   </p>
@@ -21,7 +20,7 @@
 </div>
 
 <p align="center">
-  Download a single binary and run it. Both apps compile with .NET 10 Native AOT, so you do not need Python, Node, or a .NET runtime installed. The classic Windows WebView2 editions ship alongside smaller cross-platform Avalonia + Skia builds for Windows (`<20 MB` standalone EXE, `~11-12 MB` zipped) and Linux (`linux-x64`, `.tar.zst` on CI).
+  Download a single binary and run it. Both apps compile with .NET 10 Native AOT, so you do not need Python, Node, or a .NET runtime installed. Windows gets the WebView2 editions; Linux (`linux-x64`, `.tar.zst` on CI) gets Avalonia + Skia builds.
 </p>
 
 <p align="center">
@@ -43,19 +42,17 @@
 
 ## Repositories
 
-| App | Repository | What it does | Windows AOT (Avalonia) | Tests |
+| App | Repository | What it does | Windows EXE | Tests |
 | --- | --- | --- | --- | --- |
-| [**ClipSharp**](https://github.com/irinikoni/ClipSharp) | `irinikoni/ClipSharp` (`native-aot`, fork of `paigedjj/cs2-clipper`) | Scans CS2 demos, pulls matchmaking games from Steam, renders POV highlights, compresses old demos into a `.dem.gz` vault, and deduplicates older CS2 builds with NTFS hardlinks | `17.77 MB` (`10.98 MB` zip) | `360` passing (`313` Core + `47` App) |
-| [**CoachSharp**](https://github.com/irinikoni/CoachSharp) | `irinikoni/CoachSharp` (`main`) | Reviews match stats offline with result-aware roles, H1/H2 splits, session rollups, Utility Belt audits, SVG smoke lineups, Source 2 drills, `1024x1024` multi-level radars, a shot-by-shot hit and miss review, and a DPI-aware GSI overlay | `19.12 MB` (`11.75 MB` zip) | `922` passing (`911` C# + `11` JS) |
+| [**ClipSharp**](https://github.com/irinikoni/ClipSharp) | `irinikoni/ClipSharp` (`native-aot`, fork of `paigedjj/cs2-clipper`) | Scans CS2 demos, pulls matchmaking games from Steam, renders POV highlights, compresses old demos into a `.dem.gz` vault, and deduplicates older CS2 builds with NTFS hardlinks | `25.4 MB` (`11.4 MB` zip) | `360` passing (`313` Core + `47` App) |
+| [**CoachSharp**](https://github.com/irinikoni/CoachSharp) | `irinikoni/CoachSharp` (`main`) | Reviews match stats offline with result-aware roles, H1/H2 splits, session rollups, Utility Belt audits, SVG smoke lineups, Source 2 drills, `1024x1024` multi-level radars, a shot-by-shot hit and miss review, and a DPI-aware GSI overlay | `21.0 MB` (`9.5 MB` zip) | `922` passing (`911` C# + `11` JS) |
 
 ---
 
-## Cross-platform architecture (Avalonia + Skia)
-Both apps now have parallel **Avalonia 11.2.7 + Skia** builds targeting **`win-x64`** and **`linux-x64`** with no browser subprocesses:
+## Linux (Avalonia + Skia)
+Both apps have an **Avalonia 11.2.7 + Skia** build for **`linux-x64`** with no browser subprocesses. Windows uses the WebView2 apps.
 - **Shared Core (`net10.0`):** Registry calls are guarded with `OperatingSystem.IsWindows()`, Linux Steam paths (`~/.local/share/Steam`, `~/.steam/*`, Flatpak) and `bin/linuxsteamrt64/cs2` are detected automatically, and `SecretStore` falls back from Windows DPAPI to `0600` POSIX permissions on Linux.
-- **Single-EXE Windows extraction:** On `win-x64`, `CoachSharp.exe` embeds its 4 native DLLs in a solid LZMA pack (`5.25 MB`) and `ClipSharp.exe` embeds them with Brotli (`5.56 MB`). Both extract once into a shared `%LOCALAPPDATA%\CSharpSuite\native\win-x64\` directory with a version stamp fast-path so repeat launches allocate zero decompression RAM.
-- **Low-RAM runtime:** Running without WebView2 keeps the desktop shell in a single `~50-90 MB` process instead of multiple Edge processes.
-- **Platform boundaries:** CoachSharp's click-through Win32 GDI overlay and ClipSharp's automated CS2 video capture stay Windows-only.
+- **Platform boundaries:** CoachSharp's in-game overlay and ClipSharp's automated CS2 video capture are Windows-only.
 
 ---
 

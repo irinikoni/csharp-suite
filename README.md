@@ -7,7 +7,7 @@
     <img src="https://img.shields.io/badge/build-.NET%2010%20Native%20AOT-f59e0b?style=flat-square&labelColor=0b0e14" alt="Build" />
     <img src="https://img.shields.io/badge/runtime-none-10b981?style=flat-square&labelColor=0b0e14" alt="Runtime" />
     <img src="https://img.shields.io/badge/footprint-%3C20%20MB%20%7C%20~60--90%20MB%20RAM-10b981?style=flat-square&labelColor=0b0e14" alt="Footprint" />
-    <img src="https://img.shields.io/badge/tests-922%20passing-38bdf8?style=flat-square&labelColor=0b0e14" alt="Tests" />
+    <img src="https://img.shields.io/badge/tests-1282%20passing-38bdf8?style=flat-square&labelColor=0b0e14" alt="Tests" />
     <img src="https://img.shields.io/badge/license-MIT-94a3b8?style=flat-square&labelColor=0b0e14" alt="License" />
   </p>
   <p>
@@ -34,6 +34,11 @@
 </p>
 <p align="center"><sub>ClipSharp (left) and CoachSharp (right), shown with sample data.</sub></p>
 
+<p align="center">
+  <img src="docs/screenshots/app-overlay.png" alt="CoachSharp overlay panels beside the CS2 scoreboard" width="100%" />
+</p>
+<p align="center"><sub>CoachSharp's in-game overlay, drawn onto a CS2 screenshot with players blurred.</sub></p>
+
 ---
 
 ## Repositories
@@ -41,7 +46,7 @@
 | App | Repository | What it does | Windows AOT (Avalonia) | Tests |
 | --- | --- | --- | --- | --- |
 | [**ClipSharp**](https://github.com/irinikoni/ClipSharp) | `irinikoni/ClipSharp` (`native-aot`, fork of `paigedjj/cs2-clipper`) | Scans CS2 demos, pulls matchmaking games from Steam, renders POV highlights, compresses old demos into a `.dem.gz` vault, and deduplicates older CS2 builds with NTFS hardlinks | `17.77 MB` (`10.98 MB` zip) | `360` passing (`313` Core + `47` App) |
-| [**CoachSharp**](https://github.com/irinikoni/CoachSharp) | `irinikoni/CoachSharp` (`main`) | Reviews match stats offline with result-aware roles, H1/H2 splits, session rollups, Utility Belt audits, SVG smoke lineups, Source 2 drills, `1024x1024` multi-level radars, and a DPI-aware GSI overlay | `19.12 MB` (`11.75 MB` zip) | `562` passing (`554` C# + `8` JS) |
+| [**CoachSharp**](https://github.com/irinikoni/CoachSharp) | `irinikoni/CoachSharp` (`main`) | Reviews match stats offline with result-aware roles, H1/H2 splits, session rollups, Utility Belt audits, SVG smoke lineups, Source 2 drills, `1024x1024` multi-level radars, a shot-by-shot hit and miss review, and a DPI-aware GSI overlay | `19.12 MB` (`11.75 MB` zip) | `922` passing (`911` C# + `11` JS) |
 
 ---
 
